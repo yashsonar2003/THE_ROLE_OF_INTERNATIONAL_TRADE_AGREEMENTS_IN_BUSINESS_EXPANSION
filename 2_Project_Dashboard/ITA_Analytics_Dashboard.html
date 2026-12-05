@@ -1,0 +1,1670 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Role of International Trade Agreements in Business Expansion</title>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            navy: '#0f2942',
+            slateblue: '#2563eb',
+            teal: '#0d9488',
+            amber: '#d97706',
+            crimson: '#e11d48',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Chart.js and DataLabels Plugin via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.2s ease-in-out;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .chart-box {
+      position: relative;
+      width: 100%;
+      height: 340px;
+    }
+
+    .chart-box-tall {
+      position: relative;
+      width: 100%;
+      height: 380px;
+    }
+
+    .chart-box-radar {
+      position: relative;
+      width: 100%;
+      height: 350px;
+    }
+  </style>
+</head>
+<body class="bg-[#f8fafc] text-slate-900 antialiased min-h-screen flex flex-col">
+
+  <!-- ==================== STICKY TOP NAVIGATION BAR ==================== -->
+  <header class="bg-white border-b border-[#e2e8f0] sticky top-0 z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Title Row -->
+      <div class="py-4 flex items-center gap-3.5">
+        <div class="w-11 h-11 rounded-xl bg-[#0f2942] text-white flex items-center justify-center shrink-0 shadow-sm">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-xl lg:text-2xl font-bold text-[#0f2942] tracking-tight truncate">
+            The Role of International Trade Agreements in Business Expansion
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-500 font-medium mt-0.5">
+            Empirical Research Analytics Dashboard | Verified Institutional Data (2018-2025)
+          </p>
+        </div>
+      </div>
+
+      <!-- 4 Interactive Tab Buttons -->
+      <nav class="flex overflow-x-auto gap-1 -mb-px" aria-label="Dashboard Tabs">
+        <button
+          id="tab-btn-macro"
+          onclick="switchTab('macro')"
+          class="tab-btn whitespace-nowrap px-4 py-3 text-sm font-semibold border-b-2 border-[#0f2942] text-[#0f2942] transition-colors cursor-pointer"
+        >
+          1. Macro &amp; Corridors
+        </button>
+        <button
+          id="tab-btn-obj1"
+          onclick="switchTab('obj1')"
+          class="tab-btn whitespace-nowrap px-4 py-3 text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-[#0f2942] hover:border-slate-300 transition-colors cursor-pointer"
+        >
+          2. Objective 1 - Tariffs &amp; Sectors
+        </button>
+        <button
+          id="tab-btn-obj2"
+          onclick="switchTab('obj2')"
+          class="tab-btn whitespace-nowrap px-4 py-3 text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-[#0f2942] hover:border-slate-300 transition-colors cursor-pointer"
+        >
+          3. Objective 2 - Logistics &amp; Utilisation
+        </button>
+        <button
+          id="tab-btn-obj3"
+          onclick="switchTab('obj3')"
+          class="tab-btn whitespace-nowrap px-4 py-3 text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-[#0f2942] hover:border-slate-300 transition-colors cursor-pointer"
+        >
+          4. Objective 3 - FDI &amp; Strategy
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT CONTAINER ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- ===================================================================== -->
+    <!-- TAB 1: MACRO & CORRIDORS (Tables 5.1 & 5.2, Figure 5.1)               -->
+    <!-- ===================================================================== -->
+    <section id="panel-macro" class="tab-panel active space-y-6">
+
+      <!-- 4 Headline KPI Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- KPI 1 -->
+        <div class="bg-white rounded-2xl p-5 border border-[#e2e8f0] shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Total India Exports</span>
+              <span class="px-2 py-0.5 rounded-lg bg-[#0d9488]/10 text-[#0d9488] text-xs font-bold">+5.50% YoY</span>
+            </div>
+            <p class="text-3xl font-extrabold text-[#0f2942] mt-3">USD 820.93B</p>
+            <p class="text-xs font-semibold text-slate-700 mt-1">FY 2024-2025 Combined Exports</p>
+            <p class="text-xs text-slate-500 mt-1">Up from USD 778.13B in FY 2023-2024</p>
+          </div>
+          <p class="text-[11px] text-slate-400 mt-4 pt-3 border-t border-slate-100">Source: Ministry of Commerce (2025)</p>
+        </div>
+
+        <!-- KPI 2 -->
+        <div class="bg-white rounded-2xl p-5 border border-[#e2e8f0] shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Services Trade Surplus</span>
+              <span class="px-2 py-0.5 rounded-lg bg-[#2563eb]/10 text-[#2563eb] text-xs font-bold">+15.86% YoY</span>
+            </div>
+            <p class="text-3xl font-extrabold text-[#2563eb] mt-3">USD 188.57B</p>
+            <p class="text-xs font-semibold text-slate-700 mt-1">FY 2024-2025 Net Services Surplus</p>
+            <p class="text-xs text-slate-500 mt-1">Services Exports reached USD 383.51B</p>
+          </div>
+          <p class="text-[11px] text-slate-400 mt-4 pt-3 border-t border-slate-100">Source: Ministry of Commerce (2025)</p>
+        </div>
+
+        <!-- KPI 3 -->
+        <div class="bg-white rounded-2xl p-5 border border-[#e2e8f0] shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Non-Petroleum Exports</span>
+              <span class="px-2 py-0.5 rounded-lg bg-[#0d9488]/10 text-[#0d9488] text-xs font-bold">+6.00% YoY</span>
+            </div>
+            <p class="text-3xl font-extrabold text-[#0d9488] mt-3">USD 374.08B</p>
+            <p class="text-xs font-semibold text-slate-700 mt-1">FY 2024-2025 Manufacturing Core</p>
+            <p class="text-xs text-slate-500 mt-1">Up from USD 352.92B in FY 2023-2024</p>
+          </div>
+          <p class="text-[11px] text-slate-400 mt-4 pt-3 border-t border-slate-100">Source: Ministry of Commerce (2025)</p>
+        </div>
+
+        <!-- KPI 4 -->
+        <div class="bg-white rounded-2xl p-5 border border-[#e2e8f0] shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Active Global RTAs</span>
+              <span class="px-2 py-0.5 rounded-lg bg-[#d97706]/10 text-[#d97706] text-xs font-bold">WTO 2025-2026</span>
+            </div>
+            <p class="text-3xl font-extrabold text-[#0f2942] mt-3">380+</p>
+            <p class="text-xs font-semibold text-slate-700 mt-1">Active Agreements Worldwide</p>
+            <p class="text-xs text-slate-500 mt-1">Up from &lt;100 in early 1990s</p>
+          </div>
+          <p class="text-[11px] text-slate-400 mt-4 pt-3 border-t border-slate-100">Source: WTO RTA Database</p>
+        </div>
+      </div>
+
+      <!-- Main Chart Card: Figure 5.1 -->
+      <div class="bg-white rounded-2xl p-6 border border-[#e2e8f0] shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-[#0f2942]">
+              Pre-Agreement vs. Post-Agreement Bilateral Merchandise Trade Across Selected Corridors (USD Billion)
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+              Comparing verified pre-agreement baseline volumes against post-agreement bilateral merchandise trade across India's three benchmark corridors.
+            </p>
+          </div>
+          <span class="inline-flex items-center px-3 py-1 rounded-lg bg-slate-100 text-slate-600 text-xs font-semibold shrink-0">
+            USD Billions
+          </span>
+        </div>
+
+        <div class="chart-box">
+          <canvas id="chartFigure51"></canvas>
+        </div>
+
+        <p class="text-[11px] text-slate-500 mt-4 italic">
+          Source: Department of Commerce, Ministry of Commerce and Industry, Government of India (2025-2026).
+        </p>
+      </div>
+
+      <!-- India's Merchandise and Services Trade Performance Summary -->
+      <div class="bg-white rounded-2xl p-6 border border-[#e2e8f0] shadow-sm">
+        <div class="mb-4">
+          <h2 class="text-base sm:text-lg font-bold text-[#0f2942]">
+            India's Merchandise and Services Trade Performance Summary (FY 2023-2024 to FY 2024-2025)
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+            Complete breakdown of merchandise, non-petroleum and services trade flows highlighting the structural services surplus.
+          </p>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-[#0f2942] text-white text-xs uppercase tracking-wider">
+                <th class="py-3 px-4 rounded-tl-xl font-semibold">Trade Component</th>
+                <th class="py-3 px-4 text-right font-semibold">FY 2023-2024 (USD B)</th>
+                <th class="py-3 px-4 text-right font-semibold">FY 2024-2025 (USD B)</th>
+                <th class="py-3 px-4 text-right rounded-tr-xl font-semibold">YoY Change (%)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 text-slate-700">
+              <tr class="hover:bg-slate-50">
+                <td class="py-2.5 px-4 font-semibold text-[#0f2942]">Merchandise Exports</td>
+                <td class="py-2.5 px-4 text-right">437.07</td>
+                <td class="py-2.5 px-4 text-right font-semibold">437.42</td>
+                <td class="py-2.5 px-4 text-right font-semibold text-[#0d9488]">+0.08%</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-2.5 px-4 font-semibold text-[#0f2942]">Non-Petroleum Merchandise Exports</td>
+                <td class="py-2.5 px-4 text-right">352.92</td>
+                <td class="py-2.5 px-4 text-right font-semibold">374.08</td>
+                <td class="py-2.5 px-4 text-right font-semibold text-[#0d9488]">+6.00%</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-2.5 px-4 font-medium">Merchandise Imports</td>
+                <td class="py-2.5 px-4 text-right">678.21</td>
+                <td class="py-2.5 px-4 text-right">720.24</td>
+                <td class="py-2.5 px-4 text-right text-slate-600">+6.20%</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-2.5 px-4 font-medium">Merchandise Trade Deficit</td>
+                <td class="py-2.5 px-4 text-right text-[#e11d48]">-241.14</td>
+                <td class="py-2.5 px-4 text-right font-semibold text-[#e11d48]">-282.83</td>
+                <td class="py-2.5 px-4 text-right font-semibold text-[#e11d48]">+17.29%</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-2.5 px-4 font-semibold text-[#0f2942]">Services Exports</td>
+                <td class="py-2.5 px-4 text-right">341.06</td>
+                <td class="py-2.5 px-4 text-right font-semibold">383.51</td>
+                <td class="py-2.5 px-4 text-right font-semibold text-[#2563eb]">+12.45%</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-2.5 px-4 font-medium">Services Imports</td>
+                <td class="py-2.5 px-4 text-right">178.31</td>
+                <td class="py-2.5 px-4 text-right">194.95</td>
+                <td class="py-2.5 px-4 text-right text-slate-600">+9.33%</td>
+              </tr>
+              <tr class="hover:bg-slate-50 bg-[#eff6ff]/50">
+                <td class="py-2.5 px-4 font-bold text-[#2563eb]">Services Trade Surplus</td>
+                <td class="py-2.5 px-4 text-right font-semibold text-[#2563eb]">+162.75</td>
+                <td class="py-2.5 px-4 text-right font-bold text-[#2563eb]">+188.57</td>
+                <td class="py-2.5 px-4 text-right font-bold text-[#2563eb]">+15.86%</td>
+              </tr>
+              <tr class="hover:bg-slate-50 bg-slate-50">
+                <td class="py-2.5 px-4 font-bold text-[#0f2942]">Total Exports (Merchandise + Services)</td>
+                <td class="py-2.5 px-4 text-right font-semibold">778.13</td>
+                <td class="py-2.5 px-4 text-right font-bold text-[#0f2942]">820.93</td>
+                <td class="py-2.5 px-4 text-right font-bold text-[#0d9488]">+5.50%</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-2.5 px-4 font-semibold text-slate-800">Total Imports (Merchandise + Services)</td>
+                <td class="py-2.5 px-4 text-right">856.52</td>
+                <td class="py-2.5 px-4 text-right font-semibold">915.19</td>
+                <td class="py-2.5 px-4 text-right text-slate-600">+6.85%</td>
+              </tr>
+              <tr class="hover:bg-slate-50 bg-rose-50/40">
+                <td class="py-2.5 px-4 font-bold text-[#0f2942]">Overall Trade Balance</td>
+                <td class="py-2.5 px-4 text-right font-semibold text-[#e11d48]">-78.39</td>
+                <td class="py-2.5 px-4 text-right font-bold text-[#e11d48]">-94.26</td>
+                <td class="py-2.5 px-4 text-right font-bold text-[#e11d48]">+20.24%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-[11px] text-slate-500 mt-3 italic">
+          Source: Ministry of Commerce and Industry, Government of India (April 2025 Trade Release).
+        </p>
+      </div>
+
+      <!-- Selected Trade Corridors & Commercial Outcomes -->
+      <div class="bg-white rounded-2xl p-6 border border-[#e2e8f0] shadow-sm">
+        <div class="mb-4">
+          <h2 class="text-base sm:text-lg font-bold text-[#0f2942]">
+            Selected Trade Corridors &amp; Commercial Outcomes
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+            Analytical scope contrasting India's modern bilateral pacts, legacy plurilateral deals and global mega-regional benchmarks.
+          </p>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-[#0f2942] text-white text-xs uppercase tracking-wider">
+                <th class="py-3 px-4 rounded-tl-xl font-semibold">Trade Agreement</th>
+                <th class="py-3 px-4 font-semibold">Type &amp; Entry</th>
+                <th class="py-3 px-4 font-semibold">Key Commercial Outcome</th>
+                <th class="py-3 px-4 rounded-tr-xl font-semibold">Strategic Role</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 text-slate-700">
+              <tr class="hover:bg-slate-50">
+                <td class="py-3 px-4 font-bold text-[#0f2942]">India-UAE CEPA</td>
+                <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-[#0d9488]/10 text-[#0d9488]">Bilateral - May 2022</span></td>
+                <td class="py-3 px-4">Trade rose from USD 72.9B (FY 2021-2022) to USD 83.7B (FY 2023-2024); non-oil exports averaged +25.6%.</td>
+                <td class="py-3 px-4">Rapid export diversification and MENA re-export hub.</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-3 px-4 font-bold text-[#0f2942]">India-Australia ECTA</td>
+                <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-[#0d9488]/10 text-[#0d9488]">Bilateral - Dec 2022</span></td>
+                <td class="py-3 px-4">Total trade USD 24.1B (FY 2024-2025); Indian exports grew +8% YoY with 96%-100% zero-duty lines.</td>
+                <td class="py-3 px-4">Zero-duty labour-intensive exports and raw material sourcing.</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-3 px-4 font-bold text-[#0f2942]">ASEAN-India AITIGA</td>
+                <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-[#d97706]/10 text-[#d97706]">Plurilateral - Jan 2010</span></td>
+                <td class="py-3 px-4">Trade reached USD 121.0B (FY 2023-2024) from USD 43.9B (FY 2009-2010), but deficit exceeds USD 40B.</td>
+                <td class="py-3 px-4">Highlights asymmetric liberalisation and RoO review need.</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-3 px-4 font-bold text-[#0f2942]">India-EFTA TEPA</td>
+                <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-[#2563eb]/10 text-[#2563eb]">Plurilateral - Oct 2025</span></td>
+                <td class="py-3 px-4">Binding USD 100B FDI pledge over 15 years and 1 million direct jobs; dedicated EFTA Desk live.</td>
+                <td class="py-3 px-4">Global benchmark for trade-linked investment commitments.</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-3 px-4 font-bold text-[#0f2942]">USMCA</td>
+                <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-slate-200 text-slate-700">Regional - Jul 2020</span></td>
+                <td class="py-3 px-4">75% automotive Regional Value Content + Labour Value Content triggered nearshoring FDI into Mexico.</td>
+                <td class="py-3 px-4">Global benchmark for strict RoO driving factory relocation.</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-3 px-4 font-bold text-[#0f2942]">RCEP</td>
+                <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-slate-200 text-slate-700">Mega-Regional - Jan 2022</span></td>
+                <td class="py-3 px-4">Single unified 40% RVC / CTC rule across 15 Asia-Pacific nations covering ~30% of global GDP.</td>
+                <td class="py-3 px-4">Global benchmark for regional cumulation and GVC integration.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-[11px] text-slate-500 mt-3 italic">
+          Source: Department of Commerce (GoI), WTO Regional Trade Agreements Database and UNCTAD (2024-2025).
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 2: OBJ 1 - TARIFFS & SECTORS (Figures 5.2, 5.3, 5.4 & Table 5.3)  -->
+    <!-- ===================================================================== -->
+    <section id="panel-obj1" class="tab-panel space-y-6">
+
+      <!-- Objective 1 Banner -->
+      <div class="bg-[#0f2942] text-white rounded-2xl p-5 shadow-sm">
+        <span class="text-xs font-bold uppercase tracking-wider text-[#14b8a6]">Objective 1 - Tariffs &amp; Sectors</span>
+        <h2 class="text-lg font-bold mt-1">
+          Impact of Tariff Reductions and Preferential Market Access on Export Growth
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-300 mt-1">
+          Interactive corridor performance trajectories paired with sectoral Tariff Preference Margins against the 3.0% - 5.0% RoO compliance threshold.
+        </p>
+      </div>
+
+      <!-- Interactive Corridor Selector Card -->
+      <div class="bg-white rounded-2xl p-6 border border-[#e2e8f0] shadow-sm">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 mb-5">
+          <div>
+            <h3 id="corridor-title" class="text-base sm:text-lg font-bold text-[#0f2942]">
+              India-UAE Bilateral Merchandise Trade Trajectory Under CEPA (USD Billion)
+            </h3>
+            <p id="corridor-subtitle" class="text-xs sm:text-sm text-slate-500 mt-0.5">
+              FY 2020-2021 to FY 2023-2024 verified bilateral trade trajectory. Note: FY 2024-2025 (Apr-Jan) stood at USD 80.5B.
+            </p>
+          </div>
+
+          <!-- Pill Toggle Buttons -->
+          <div class="inline-flex flex-wrap gap-1.5 bg-slate-100 p-1.5 rounded-xl shrink-0">
+            <button
+              id="btn-corridor-uae"
+              onclick="selectCorridor('uae')"
+              class="corridor-pill px-3.5 py-2 rounded-lg text-xs font-semibold bg-[#0f2942] text-white shadow-sm transition-all cursor-pointer"
+            >
+              India-UAE CEPA
+            </button>
+            <button
+              id="btn-corridor-aus"
+              onclick="selectCorridor('aus')"
+              class="corridor-pill px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-[#0f2942] transition-all cursor-pointer"
+            >
+              India-Australia ECTA
+            </button>
+            <button
+              id="btn-corridor-asean"
+              onclick="selectCorridor('asean')"
+              class="corridor-pill px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-[#0f2942] transition-all cursor-pointer"
+            >
+              ASEAN-India AITIGA
+            </button>
+          </div>
+        </div>
+
+        <div class="chart-box">
+          <canvas id="chartCorridorDynamic"></canvas>
+        </div>
+
+        <!-- 3-Card Insight KPI Strip -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-5 pt-5 border-t border-slate-100">
+          <div class="rounded-xl p-4 bg-[#f0fdfa] border border-[#0d9488]/20">
+            <p id="kpi1-label" class="text-[11px] font-bold uppercase tracking-wider text-[#0d9488]">Non-Oil Bilateral Trade</p>
+            <p id="kpi1-val" class="text-lg font-extrabold text-[#0f2942] mt-1">USD 57.8B</p>
+            <p id="kpi1-desc" class="text-xs text-slate-600 mt-0.5">FY 2023-2024 non-oil commerce tracking toward USD 100B target</p>
+          </div>
+          <div class="rounded-xl p-4 bg-[#eff6ff] border border-[#2563eb]/20">
+            <p id="kpi2-label" class="text-[11px] font-bold uppercase tracking-wider text-[#2563eb]">Indian Non-Oil Exports</p>
+            <p id="kpi2-val" class="text-lg font-extrabold text-[#0f2942] mt-1">USD 27.4B</p>
+            <p id="kpi2-desc" class="text-xs text-slate-600 mt-0.5">+25.6% average post-CEPA annual export growth</p>
+          </div>
+          <div class="rounded-xl p-4 bg-[#fffbeb] border border-[#d97706]/20">
+            <p id="kpi3-label" class="text-[11px] font-bold uppercase tracking-wider text-[#d97706]">Preferential Uptake</p>
+            <p id="kpi3-val" class="text-lg font-extrabold text-[#0f2942] mt-1">USD 19.87B</p>
+            <p id="kpi3-desc" class="text-xs text-slate-600 mt-0.5">~2,40,000 e-CoOs issued; Smartphones reached USD 2.57B</p>
+          </div>
+        </div>
+
+        <p class="text-[11px] text-slate-500 mt-4 italic">
+          Source: Department of Commerce, Ministry of Commerce and Industry, Government of India (2025-2026).
+        </p>
+      </div>
+
+      <!-- Figure 5.4: MFN vs Preferential FTA Zero-Duty Rates -->
+      <div class="bg-white rounded-2xl p-6 border border-[#e2e8f0] shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-4">
+          <div>
+            <h3 class="text-base sm:text-lg font-bold text-[#0f2942]">
+              MFN Applied Tariff Rates vs. Preferential FTA Zero-Duty Rates Across Key Export Sectors (%)
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+              Horizontal comparison weighed against the shaded RoO Compliance Cost Threshold (3.0% - 5.0%) established by Cadot &amp; Ing (2016).
+            </p>
+          </div>
+          <span class="inline-flex items-center px-3 py-1 rounded-lg bg-[#fffbeb] text-[#d97706] border border-[#d97706]/30 text-xs font-semibold shrink-0">
+            RoO Threshold: 3.0% - 5.0%
+          </span>
+        </div>
+
+        <div class="chart-box">
+          <canvas id="chartFigure54"></canvas>
+        </div>
+
+        <p class="text-[11px] text-slate-500 mt-4 italic">
+          Source: ITC Market Access Map, Ministry of Commerce and Industry (2025-2026) and Cadot &amp; Ing (2016). Note: Pharmaceuticals MFN sits in a 0%-5% range (2.5% midpoint plotted); select EFTA chemical lines carry up to 54% MFN duty.
+        </p>
+      </div>
+
+      <!-- Sectoral Tariff Preference Margins and Commercial Export Impact -->
+      <div class="bg-white rounded-2xl p-6 border border-[#e2e8f0] shadow-sm">
+        <div class="mb-4">
+          <h3 class="text-base sm:text-lg font-bold text-[#0f2942]">
+            Sectoral Tariff Preference Margins and Commercial Export Impact
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+            Evaluating whether each sector's Tariff Preference Margin (TPM = MFN minus FTA) clears the 3% - 5% Rules of Origin compliance threshold.
+          </p>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-[#0f2942] text-white text-xs uppercase tracking-wider">
+                <th class="py-3 px-4 rounded-tl-xl font-semibold">Industry Sector</th>
+                <th class="py-3 px-4 font-semibold">Pre-FTA MFN</th>
+                <th class="py-3 px-4 font-semibold">Post-FTA Rate</th>
+                <th class="py-3 px-4 font-semibold">TPM</th>
+                <th class="py-3 px-4 font-semibold">Exceeds 3%-5% RoO?</th>
+                <th class="py-3 px-4 rounded-tr-xl font-semibold">Observed Commercial Impact</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 text-slate-700">
+              <tr class="hover:bg-slate-50">
+                <td class="py-3 px-4 font-bold text-[#0f2942]">Gems &amp; Jewellery</td>
+                <td class="py-3 px-4">5.0% (UAE / Aus)</td>
+                <td class="py-3 px-4 font-bold text-[#0d9488]">0.0%</td>
+                <td class="py-3 px-4 font-semibold">5.0%</td>
+                <td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#0d9488]/10 text-[#0d9488]">Yes - Strong</span></td>
+                <td class="py-3 px-4">High unit value magnifies 5% cut; exports rose 16% during Apr-Nov 2025.</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-3 px-4 font-bold text-[#0f2942]">Textiles &amp; Apparel</td>
+                <td class="py-3 px-4">5.0% (UAE / Aus)</td>
+                <td class="py-3 px-4 font-bold text-[#0d9488]">0.0%</td>
+                <td class="py-3 px-4 font-semibold">5.0%</td>
+                <td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#0d9488]/10 text-[#0d9488]">Yes - Strong</span></td>
+                <td class="py-3 px-4">Restored 0% price parity against Vietnam and Bangladesh in Australia.</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-3 px-4 font-bold text-[#0f2942]">Engineering &amp; Electronics</td>
+                <td class="py-3 px-4">5.0% (UAE / Aus)</td>
+                <td class="py-3 px-4 font-bold text-[#0d9488]">0.0%</td>
+                <td class="py-3 px-4 font-semibold">5.0%</td>
+                <td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#0d9488]/10 text-[#0d9488]">Yes - Strong</span></td>
+                <td class="py-3 px-4">Smartphones to UAE reached USD 2.57B in FY 2023-2024; strong machinery gains.</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-3 px-4 font-bold text-[#0f2942]">Chemicals (Specialty)</td>
+                <td class="py-3 px-4">5.0% (up to 54% EFTA)</td>
+                <td class="py-3 px-4 font-bold text-[#0d9488]">0.0%</td>
+                <td class="py-3 px-4 font-semibold">5.0% - 54.0%</td>
+                <td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#2563eb]/10 text-[#2563eb]">Yes - Very Strong</span></td>
+                <td class="py-3 px-4">Major export achiever under CEPA; steep tariff advantage under EFTA TEPA.</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-3 px-4 font-bold text-[#0f2942]">Pharmaceuticals</td>
+                <td class="py-3 px-4">0.0% - 5.0%</td>
+                <td class="py-3 px-4 font-bold text-[#0d9488]">0.0%</td>
+                <td class="py-3 px-4 font-semibold">0.0% - 5.0%</td>
+                <td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#d97706]/10 text-[#d97706]">Borderline / NTM</span></td>
+                <td class="py-3 px-4">Tariff savings secondary; expansion depends on TGA/EMA fast-track approvals.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-[11px] text-slate-500 mt-3 italic">
+          Source: ITC Market Access Map and Ministry of Commerce and Industry PIB Releases (2025-2026).
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 3: OBJ 2 - LOGISTICS & UTILISATION (Figures 5.5, 5.6 & Tables)    -->
+    <!-- ===================================================================== -->
+    <section id="panel-obj2" class="tab-panel space-y-6">
+
+      <!-- Objective 2 Banner -->
+      <div class="bg-[#0f2942] text-white rounded-2xl p-5 shadow-sm">
+        <span class="text-xs font-bold uppercase tracking-wider text-[#14b8a6]">Objective 2 - Logistics &amp; Utilisation</span>
+        <h2 class="text-lg font-bold mt-1">
+          Non-Tariff Measures (NTMs), Rules of Origin (RoO) and the FTA Utilisation Gap
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-300 mt-1">
+          Benchmarking India's border efficiency (World Bank LPI 2023) and historical FTA utilisation (~25%) against developed-economy standards (70% - 80%).
+        </p>
+      </div>
+
+      <!-- 3 Headline KPI Strip -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-white rounded-2xl p-5 border border-[#e2e8f0] shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">India LPI 2023 Score</span>
+            <span class="px-2 py-0.5 rounded-lg bg-[#d97706]/10 text-[#d97706] text-xs font-bold">Rank 38</span>
+          </div>
+          <p class="text-3xl font-extrabold text-[#0f2942] mt-2">3.4 <span class="text-base font-semibold text-slate-400">/ 5.0</span></p>
+          <p class="text-xs text-slate-600 mt-1">0.9-day container port turnaround time (ahead of Germany, US &amp; Australia)</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-[#e2e8f0] shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">India FTA Utilisation Rate</span>
+            <span class="px-2 py-0.5 rounded-lg bg-[#e11d48]/10 text-[#e11d48] text-xs font-bold">~50 pp Gap</span>
+          </div>
+          <p class="text-3xl font-extrabold text-[#e11d48] mt-2">~25%</p>
+          <p class="text-xs text-slate-600 mt-1">Compared to 70% - 80% utilisation in the European Union (79%) &amp; Japan (72%)</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-[#e2e8f0] shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">WTO TFA Cost Reduction</span>
+            <span class="px-2 py-0.5 rounded-lg bg-[#0d9488]/10 text-[#0d9488] text-xs font-bold">Border Digitisation</span>
+          </div>
+          <p class="text-3xl font-extrabold text-[#0d9488] mt-2">14.3%</p>
+          <p class="text-xs text-slate-600 mt-1">Average global trade cost cut from full WTO Trade Facilitation implementation</p>
+        </div>
+      </div>
+
+      <!-- 2-Column Visual Grid: Figure 5.5 and Figure 5.6 -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left Card: Figure 5.5 -->
+        <div class="lg:col-span-7 bg-white rounded-2xl p-6 border border-[#e2e8f0] shadow-sm">
+          <div class="mb-4">
+            <h3 class="text-base font-bold text-[#0f2942]">
+              World Bank Logistics Performance Index (LPI) 2023 Scores (0.0 to 5.0 Scale)
+            </h3>
+            <p class="text-xs text-slate-500 mt-0.5">
+              Sorted descending across 11 benchmark trading economies; India highlighted at 3.4 (Rank 38).
+            </p>
+          </div>
+          <div class="chart-box-tall">
+            <canvas id="chartFigure55"></canvas>
+          </div>
+          <p class="text-[11px] text-slate-500 mt-4 italic">
+            Source: World Bank, Connecting to Compete 2023: The Logistics Performance Index and Its Indicators.
+          </p>
+        </div>
+
+        <!-- Right Card: Figure 5.6 -->
+        <div class="lg:col-span-5 bg-white rounded-2xl p-6 border border-[#e2e8f0] shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <h3 class="text-base font-bold text-[#0f2942]">
+                Comparative FTA Preference Utilisation Rates (%)
+              </h3>
+            </div>
+            <p class="text-xs text-slate-500 mb-3">
+              Shaded band indicates the Developed Economy Benchmark (70% - 80%).
+            </p>
+
+            <div class="flex flex-wrap gap-2 mb-4">
+              <span class="px-2.5 py-1 rounded-lg bg-[#0d9488]/10 text-[#0d9488] text-[11px] font-bold">
+                Benchmark: 70% - 80%
+              </span>
+              <span class="px-2.5 py-1 rounded-lg bg-[#e11d48]/10 text-[#e11d48] text-[11px] font-bold">
+                ~50 pp Utilisation Gap
+              </span>
+            </div>
+
+            <div class="chart-box">
+              <canvas id="chartFigure56"></canvas>
+            </div>
+          </div>
+          <p class="text-[11px] text-slate-500 mt-4 italic">
+            Source: Asian Development Bank (ADB) FTA Utilisation Studies and European Commission / METI Japan benchmarks.
+          </p>
+        </div>
+      </div>
+
+      <!-- Comparison of Rules of Origin (RoO) Criteria -->
+      <div class="bg-white rounded-2xl p-6 border border-[#e2e8f0] shadow-sm">
+        <div class="mb-4">
+          <h3 class="text-base sm:text-lg font-bold text-[#0f2942]">
+            Comparison of Rules of Origin (RoO) Criteria Across Selected Trade Agreements
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+            Contrasting bilateral origin formulas against USMCA nearshoring rules and RCEP unified regional cumulation.
+          </p>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-[#0f2942] text-white text-xs uppercase tracking-wider">
+                <th class="py-3 px-4 rounded-tl-xl font-semibold">Trade Agreement</th>
+                <th class="py-3 px-4 font-semibold">Core Origin Formula</th>
+                <th class="py-3 px-4 font-semibold">Key Threshold / Rule</th>
+                <th class="py-3 px-4 rounded-tr-xl font-semibold">Operational Impact on Businesses</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 text-slate-700">
+              <tr class="hover:bg-slate-50">
+                <td class="py-3 px-4 font-bold text-[#0f2942]">India-UAE CEPA</td>
+                <td class="py-3 px-4">Dual Rule: CTSH + Value Addition</td>
+                <td class="py-3 px-4 font-semibold">40% RVC + 6-digit HS Shift</td>
+                <td class="py-3 px-4">Blocks third-country transhipment; digital e-CoO enabled ~2,40,000 certificates.</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-3 px-4 font-bold text-[#0f2942]">India-Australia ECTA</td>
+                <td class="py-3 px-4">Dual Rule: CTSH + Value Addition</td>
+                <td class="py-3 px-4 font-semibold">35% RVC (build-up) / 45% (build-down)</td>
+                <td class="py-3 px-4">Balanced threshold allowing Indian manufacturers using imported alloys to qualify.</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-3 px-4 font-bold text-[#0f2942]">ASEAN-India AITIGA</td>
+                <td class="py-3 px-4">CTSH + Value Addition</td>
+                <td class="py-3 px-4 font-semibold">35% RVC + 6-digit HS Shift</td>
+                <td class="py-3 px-4">Historically vulnerable to weak origin verification; under active Joint Committee review.</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-3 px-4 font-bold text-[#0f2942]">USMCA</td>
+                <td class="py-3 px-4">Product-Specific RVC + Labour Rule</td>
+                <td class="py-3 px-4 font-semibold">75% Auto RVC + USD 16/hr Wage Rule</td>
+                <td class="py-3 px-4">Compels global automakers to relocate tier-1 component factories into North America.</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-3 px-4 font-bold text-[#0f2942]">RCEP</td>
+                <td class="py-3 px-4">Unified Regional Cumulation</td>
+                <td class="py-3 px-4 font-semibold">40% RVC or CTC across 15 Nations</td>
+                <td class="py-3 px-4">Lowest administrative friction; inputs across all 15 economies count seamlessly.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-[11px] text-slate-500 mt-3 italic">
+          Source: WTO Regional Trade Agreements Database, DGFT India and Official Treaty Texts.
+        </p>
+      </div>
+
+      <!-- Impact of Non-Tariff Measures (SPS and TBT) -->
+      <div class="bg-white rounded-2xl p-6 border border-[#e2e8f0] shadow-sm">
+        <div class="mb-4">
+          <h3 class="text-base sm:text-lg font-bold text-[#0f2942]">
+            Impact of Non-Tariff Measures (SPS and TBT) on Sectoral Export Compliance Costs
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+            Behind-the-border regulatory barriers that can block market access even when customs tariffs sit at 0%.
+          </p>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-[#0f2942] text-white text-xs uppercase tracking-wider">
+                <th class="py-3 px-4 rounded-tl-xl font-semibold">Sector</th>
+                <th class="py-3 px-4 font-semibold">NTM Category</th>
+                <th class="py-3 px-4 font-semibold">Destination Regulatory Hurdle</th>
+                <th class="py-3 px-4 rounded-tr-xl font-semibold">Mitigation in Modern FTAs</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 text-slate-700">
+              <tr class="hover:bg-slate-50">
+                <td class="py-3 px-4 font-bold text-[#0f2942]">Pharmaceuticals</td>
+                <td class="py-3 px-4"><span class="px-2 py-0.5 rounded bg-[#2563eb]/10 text-[#2563eb] text-xs font-bold">SPS / Registration</span></td>
+                <td class="py-3 px-4">GMP facility audits by Australia TGA, US FDA or EU EMA (12-24 month entry delay).</td>
+                <td class="py-3 px-4">Fast-track regulatory approval annex (India-Australia ECTA).</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-3 px-4 font-bold text-[#0f2942]">Agro-Foods &amp; Spices</td>
+                <td class="py-3 px-4"><span class="px-2 py-0.5 rounded bg-[#d97706]/10 text-[#d97706] text-xs font-bold">SPS (MRLs)</span></td>
+                <td class="py-3 px-4">Strict pesticide residue ceilings, aflatoxin testing and 15%-25% compliance-equivalent cost.</td>
+                <td class="py-3 px-4">Mutual Recognition Agreements (MRAs) for accredited Indian testing labs.</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-3 px-4 font-bold text-[#0f2942]">Engineering &amp; Machinery</td>
+                <td class="py-3 px-4"><span class="px-2 py-0.5 rounded bg-[#0f2942]/10 text-[#0f2942] text-xs font-bold">TBT (Safety / Carbon)</span></td>
+                <td class="py-3 px-4">Mandatory CE Marking, electrical safety testing and EU CBAM carbon reporting.</td>
+                <td class="py-3 px-4">Simplified CE conformity assessment (India-EFTA TEPA).</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-3 px-4 font-bold text-[#0f2942]">Textiles &amp; Chemicals</td>
+                <td class="py-3 px-4"><span class="px-2 py-0.5 rounded bg-[#0d9488]/10 text-[#0d9488] text-xs font-bold">TBT (REACH / Eco)</span></td>
+                <td class="py-3 px-4">EU REACH chemical registration, azo-dye bans and eco-labelling rules.</td>
+                <td class="py-3 px-4">Shared cluster testing labs and green compliance financing.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-[11px] text-slate-500 mt-3 italic">
+          Source: UNCTAD TRAINS NTM Database (2023), World Bank and India-EFTA TEPA Official Summary.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 4: OBJ 3 - FDI & STRATEGY (Figures 5.7, 6.1 & Tables 5.6, 5.7)    -->
+    <!-- ===================================================================== -->
+    <section id="panel-obj3" class="tab-panel space-y-6">
+
+      <!-- Objective 3 Banner -->
+      <div class="bg-[#0f2942] text-white rounded-2xl p-5 shadow-sm">
+        <span class="text-xs font-bold uppercase tracking-wider text-[#14b8a6]">Objective 3 - FDI &amp; Strategy</span>
+        <h2 class="text-lg font-bold mt-1">
+          Foreign Direct Investment, MNC vs. SME Readiness and Actionable Expansion Strategy
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-300 mt-1">
+          Linking deep trade agreements to long-term capital inflows, quantifying the MNC-SME readiness divide and deploying the Four-Step Managerial Playbook.
+        </p>
+      </div>
+
+      <!-- 3 Headline FDI KPI Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-white rounded-2xl p-5 border border-[#e2e8f0] shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">India Total FDI Inflows</span>
+            <span class="px-2 py-0.5 rounded-lg bg-[#0d9488]/10 text-[#0d9488] text-xs font-bold">+14% YoY</span>
+          </div>
+          <p class="text-3xl font-extrabold text-[#0f2942] mt-2">USD 81.04B</p>
+          <p class="text-xs text-slate-600 mt-1">FY 2024-2025 total inflows; Services sector led with 19% share (DPIIT)</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-[#e2e8f0] shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Pure FDI Equity Inflows</span>
+            <span class="px-2 py-0.5 rounded-lg bg-[#2563eb]/10 text-[#2563eb] text-xs font-bold">+13% YoY</span>
+          </div>
+          <p class="text-3xl font-extrabold text-[#2563eb] mt-2">USD 50B+</p>
+          <p class="text-xs text-slate-600 mt-1">FY 2024-2025 pure equity inflows, up from USD 44.4B in FY 2023-2024</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-[#e2e8f0] shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">India-EFTA TEPA Pledge</span>
+            <span class="px-2 py-0.5 rounded-lg bg-[#d97706]/10 text-[#d97706] text-xs font-bold">Effective 1 Oct 2025</span>
+          </div>
+          <p class="text-3xl font-extrabold text-[#d97706] mt-2">USD 100B</p>
+          <p class="text-xs text-slate-600 mt-1">Binding 15-year FDI commitment targeting 1 million direct jobs in India</p>
+        </div>
+      </div>
+
+      <!-- MNC vs SME Trade Agreement Readiness Scorecard -->
+      <div class="bg-white rounded-2xl p-6 border border-[#e2e8f0] shadow-sm">
+        <div class="mb-4">
+          <h3 class="text-base sm:text-lg font-bold text-[#0f2942]">
+            MNC vs. SME Trade Agreement Readiness Scorecard Across Operational Dimensions
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+            Comparing multinational corporation readiness against small and medium-sized enterprise capabilities on a 0 to 100 index.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <!-- Left: Radar Chart -->
+          <div class="lg:col-span-6">
+            <div class="chart-box-radar">
+              <canvas id="chartFigure57"></canvas>
+            </div>
+          </div>
+
+          <!-- Right: Dimension-Wise Readiness Gap Table -->
+          <div class="lg:col-span-6">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-sm">
+                <thead>
+                  <tr class="bg-[#0f2942] text-white text-xs uppercase tracking-wider">
+                    <th class="py-2.5 px-3 rounded-tl-xl font-semibold">Operational Dimension</th>
+                    <th class="py-2.5 px-3 text-center font-semibold">MNC</th>
+                    <th class="py-2.5 px-3 text-center font-semibold">SME</th>
+                    <th class="py-2.5 px-3 text-right rounded-tr-xl font-semibold">Readiness Gap</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 text-slate-700">
+                  <tr class="hover:bg-slate-50">
+                    <td class="py-3 px-3 font-semibold text-[#0f2942]">Tariff &amp; Market Intelligence</td>
+                    <td class="py-3 px-3 text-center font-bold text-[#0f2942]">92</td>
+                    <td class="py-3 px-3 text-center font-semibold text-[#0d9488]">38</td>
+                    <td class="py-3 px-3 text-right"><span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#e11d48]/10 text-[#e11d48]">-54 pts</span></td>
+                  </tr>
+                  <tr class="hover:bg-slate-50">
+                    <td class="py-3 px-3 font-semibold text-[#0f2942]">RoO Compliance &amp; ERP Tracking</td>
+                    <td class="py-3 px-3 text-center font-bold text-[#0f2942]">90</td>
+                    <td class="py-3 px-3 text-center font-semibold text-[#0d9488]">30</td>
+                    <td class="py-3 px-3 text-right"><span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#e11d48]/15 text-[#e11d48]">-60 pts</span></td>
+                  </tr>
+                  <tr class="hover:bg-slate-50">
+                    <td class="py-3 px-3 font-semibold text-[#0f2942]">NTM Certification &amp; Testing</td>
+                    <td class="py-3 px-3 text-center font-bold text-[#0f2942]">88</td>
+                    <td class="py-3 px-3 text-center font-semibold text-[#0d9488]">30</td>
+                    <td class="py-3 px-3 text-right"><span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#e11d48]/15 text-[#e11d48]">-58 pts</span></td>
+                  </tr>
+                  <tr class="hover:bg-slate-50">
+                    <td class="py-3 px-3 font-semibold text-[#0f2942]">Logistics &amp; Customs Automation</td>
+                    <td class="py-3 px-3 text-center font-bold text-[#0f2942]">86</td>
+                    <td class="py-3 px-3 text-center font-semibold text-[#0d9488]">42</td>
+                    <td class="py-3 px-3 text-right"><span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#d97706]/15 text-[#d97706]">-44 pts</span></td>
+                  </tr>
+                  <tr class="hover:bg-slate-50">
+                    <td class="py-3 px-3 font-semibold text-[#0f2942]">Working Capital Resilience</td>
+                    <td class="py-3 px-3 text-center font-bold text-[#0f2942]">88</td>
+                    <td class="py-3 px-3 text-center font-semibold text-[#0d9488]">42</td>
+                    <td class="py-3 px-3 text-right"><span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#d97706]/15 text-[#d97706]">-46 pts</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <p class="text-[11px] text-slate-500 mt-4 italic">
+          Source: Synthesised from OECD (2023), Trade Facilitation and SME Participation in Global Value Chains and Asian Development Bank (ADB) FTA Studies.
+        </p>
+      </div>
+
+      <!-- Four-Step Managerial Playbook -->
+      <div class="bg-white rounded-2xl p-6 border border-[#e2e8f0] shadow-sm">
+        <div class="mb-5">
+          <h3 class="text-base sm:text-lg font-bold text-[#0f2942]">
+            Four-Step Managerial Playbook for Capturing Trade Agreement Benefits
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+            Actionable workflow translating negotiated trade treaties into profitable cross-border business expansion.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Step 01: Navy -->
+          <div class="rounded-xl p-5 bg-slate-50 border-l-4 border-[#0f2942] border-t border-r border-b border-slate-200 flex items-start gap-4">
+            <div class="w-10 h-10 rounded-xl bg-[#0f2942] text-white font-extrabold text-sm flex items-center justify-center shrink-0">01</div>
+            <div>
+              <h4 class="font-bold text-[#0f2942] text-sm sm:text-base">Conduct a Tariff-Margin Audit</h4>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+                <strong class="text-[#0f2942]">Decision Rule:</strong> Prioritise bids where TPM &gt;= 4% or shipment value exceeds USD 25,000; map exact 6/8-digit HS codes on DGFT Trade Connect &amp; ITC MacMap before quoting.
+              </p>
+            </div>
+          </div>
+
+          <!-- Step 02: Slate Blue -->
+          <div class="rounded-xl p-5 bg-slate-50 border-l-4 border-[#2563eb] border-t border-r border-b border-slate-200 flex items-start gap-4">
+            <div class="w-10 h-10 rounded-xl bg-[#2563eb] text-white font-extrabold text-sm flex items-center justify-center shrink-0">02</div>
+            <div>
+              <h4 class="font-bold text-[#0f2942] text-sm sm:text-base">Build Origin-Ready Bills of Materials</h4>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+                <strong class="text-[#2563eb]">Decision Rule:</strong> Verify 35%-40% RVC + CTSH upfront; maintain cloud origin ledgers with tier-1 vendor declarations for 48-hour customs audit readiness.
+              </p>
+            </div>
+          </div>
+
+          <!-- Step 03: Teal -->
+          <div class="rounded-xl p-5 bg-slate-50 border-l-4 border-[#0d9488] border-t border-r border-b border-slate-200 flex items-start gap-4">
+            <div class="w-10 h-10 rounded-xl bg-[#0d9488] text-white font-extrabold text-sm flex items-center justify-center shrink-0">03</div>
+            <div>
+              <h4 class="font-bold text-[#0f2942] text-sm sm:text-base">Digitise Customs &amp; Pre-Clear NTMs</h4>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+                <strong class="text-[#0d9488]">Decision Rule:</strong> File directly on DGFT e-CoO portal; obtain AEO-T1/T2 status; budget TGA/CE/REACH testing as pre-sales capex to unlock the 14.3% TFA cost cut.
+              </p>
+            </div>
+          </div>
+
+          <!-- Step 04: Amber -->
+          <div class="rounded-xl p-5 bg-slate-50 border-l-4 border-[#d97706] border-t border-r border-b border-slate-200 flex items-start gap-4">
+            <div class="w-10 h-10 rounded-xl bg-[#d97706] text-white font-extrabold text-sm flex items-center justify-center shrink-0">04</div>
+            <div>
+              <h4 class="font-bold text-[#0f2942] text-sm sm:text-base">Leverage SME Consortia &amp; Regional Hubs</h4>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+                <strong class="text-[#d97706]">Decision Rule:</strong> Pool LCL shipments into Full-Container-Load (FCL) via Export Consortia; utilise Bharat Mart Dubai &amp; E-Commerce Export Hubs to cut lead times.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Comparative Investment Provisions & FDI Linkages -->
+      <div class="bg-white rounded-2xl p-6 border border-[#e2e8f0] shadow-sm">
+        <div class="mb-4">
+          <h3 class="text-base sm:text-lg font-bold text-[#0f2942]">
+            Comparative Investment Provisions &amp; FDI Linkages
+          </h3>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-[#0f2942] text-white text-xs uppercase tracking-wider">
+                <th class="py-3 px-4 rounded-tl-xl font-semibold">Agreement</th>
+                <th class="py-3 px-4 font-semibold">Core Investment Mechanism</th>
+                <th class="py-3 px-4 font-semibold">Quantified Capital Outcome</th>
+                <th class="py-3 px-4 rounded-tr-xl font-semibold">Strategic Corporate Response</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 text-slate-700">
+              <tr class="hover:bg-slate-50">
+                <td class="py-3 px-4 font-bold text-[#0f2942]">India-EFTA TEPA</td>
+                <td class="py-3 px-4">Binding Investment Chapter + Dedicated EFTA Desk</td>
+                <td class="py-3 px-4 font-semibold text-[#2563eb]">USD 100B FDI + 1M jobs (15 yrs)</td>
+                <td class="py-3 px-4">Swiss/Norwegian precision engineering and clean-tech plants in India.</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-3 px-4 font-bold text-[#0f2942]">India-UAE CEPA</td>
+                <td class="py-3 px-4">Bilateral Investment Treaty + Bharat Mart</td>
+                <td class="py-3 px-4 font-semibold text-[#0d9488]">UAE among India's top FDI sources</td>
+                <td class="py-3 px-4">Indian firms opening Dubai HQs and warehouses for MENA/Africa.</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-3 px-4 font-bold text-[#0f2942]">USMCA</td>
+                <td class="py-3 px-4">75% Auto RVC + Labour Value Content</td>
+                <td class="py-3 px-4 font-semibold">Sustained nearshoring FDI in Mexico</td>
+                <td class="py-3 px-4">Global automakers relocating tier-1 plants inside North America.</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-3 px-4 font-bold text-[#0f2942]">RCEP</td>
+                <td class="py-3 px-4">Negative-list liberalisation + unified RoO</td>
+                <td class="py-3 px-4 font-semibold">Deepened intra-Asian GVC capital</td>
+                <td class="py-3 px-4">MNCs executing China+1 multi-country ASEAN assembly networks.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-[11px] text-slate-500 mt-3 italic">
+          Source: DPIIT (2025), UNCTAD World Investment Report (2024) and Ministry of Commerce and Industry.
+        </p>
+      </div>
+
+      <!-- Sectoral Case Studies Summary -->
+      <div class="bg-white rounded-2xl p-6 border border-[#e2e8f0] shadow-sm">
+        <div class="mb-4">
+          <h3 class="text-base sm:text-lg font-bold text-[#0f2942]">
+            Sectoral Case Studies Summary
+          </h3>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-[#0f2942] text-white text-xs uppercase tracking-wider">
+                <th class="py-3 px-4 rounded-tl-xl font-semibold">Sector</th>
+                <th class="py-3 px-4 font-semibold">Primary Agreement</th>
+                <th class="py-3 px-4 font-semibold">Dominant Lever</th>
+                <th class="py-3 px-4 rounded-tr-xl font-semibold">Strategic Managerial Takeaway</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 text-slate-700">
+              <tr class="hover:bg-slate-50">
+                <td class="py-3 px-4 font-bold text-[#0f2942]">Gems &amp; Jewellery</td>
+                <td class="py-3 px-4">India-UAE CEPA</td>
+                <td class="py-3 px-4">5% to 0% duty cut + Gold TRQ</td>
+                <td class="py-3 px-4">Target high-value corridors where tariff cut exceeds 50% of net margin.</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-3 px-4 font-bold text-[#0f2942]">Auto Components &amp; Engineering</td>
+                <td class="py-3 px-4">USMCA &amp; AITIGA</td>
+                <td class="py-3 px-4">RVC cumulation &amp; input duties</td>
+                <td class="py-3 px-4">Audit bill of materials early; align input sourcing with RoO thresholds.</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-3 px-4 font-bold text-[#0f2942]">Textiles &amp; Apparel</td>
+                <td class="py-3 px-4">India-Australia ECTA</td>
+                <td class="py-3 px-4">Restoring 0% parity vs. Asian rivals</td>
+                <td class="py-3 px-4">Use local cotton yarn to clear 35% RoO cleanly; pool SME shipments.</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-3 px-4 font-bold text-[#0f2942]">Pharmaceuticals &amp; Chemicals</td>
+                <td class="py-3 px-4">ECTA &amp; EFTA TEPA</td>
+                <td class="py-3 px-4">Fast-track approvals &amp; up to 54% cuts</td>
+                <td class="py-3 px-4">Invest upfront in global GMP/CE certifications before chasing FTA orders.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-[11px] text-slate-500 mt-3 italic">
+          Source: Author's sectoral case synthesis compiled from Ministry of Commerce and Industry, ITC Trade Map and UNCTAD data.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-white border-t border-[#e2e8f0] mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 text-center sm:text-left">
+      <p class="text-xs text-slate-500">
+        Verified Institutional Sources: WTO Regional Trade Agreements Database, Ministry of Commerce &amp; Industry (Government of India), DPIIT, UNCTAD, World Bank LPI (2023), OECD, ADB and ITC Trade Map.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT: CHARTS & INTERACTIVITY ==================== -->
+  <script>
+    Chart.register(ChartDataLabels);
+
+    Chart.defaults.font.family = "'Inter', system-ui, -apple-system, sans-serif";
+    Chart.defaults.color = '#334155';
+
+    const PALETTE = {
+      navy: '#0f2942',
+      slateBlue: '#2563eb',
+      teal: '#0d9488',
+      amber: '#d97706',
+      crimson: '#e11d48',
+      muted: '#94a3b8',
+    };
+
+    const charts = {};
+    const initialized = { macro: false, obj1: false, obj2: false, obj3: false };
+
+    // Custom Plugin: Vertical Shaded Zone for Figure 5.4 (RoO Threshold 3.0% - 5.0%)
+    const rooThresholdPlugin = {
+      id: 'rooThresholdZone',
+      beforeDatasetsDraw(chart) {
+        if (chart.canvas.id !== 'chartFigure54') return;
+        const { ctx, chartArea, scales } = chart;
+        if (!chartArea || !scales.x) return;
+        const xStart = scales.x.getPixelForValue(3.0);
+        const xEnd = scales.x.getPixelForValue(5.0);
+        ctx.save();
+        ctx.fillStyle = 'rgba(217, 119, 6, 0.12)';
+        ctx.fillRect(xStart, chartArea.top, xEnd - xStart, chartArea.bottom - chartArea.top);
+        ctx.strokeStyle = 'rgba(217, 119, 6, 0.45)';
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        ctx.moveTo(xStart, chartArea.top);
+        ctx.lineTo(xStart, chartArea.bottom);
+        ctx.moveTo(xEnd, chartArea.top);
+        ctx.lineTo(xEnd, chartArea.bottom);
+        ctx.stroke();
+        ctx.restore();
+      },
+    };
+
+    // Custom Plugin: Horizontal Shaded Band for Figure 5.6 (Benchmark 70% - 80%)
+    const benchmarkBandPlugin = {
+      id: 'benchmarkBand',
+      beforeDatasetsDraw(chart) {
+        if (chart.canvas.id !== 'chartFigure56') return;
+        const { ctx, chartArea, scales } = chart;
+        if (!chartArea || !scales.y) return;
+        const yTop = scales.y.getPixelForValue(80);
+        const yBottom = scales.y.getPixelForValue(70);
+        ctx.save();
+        ctx.fillStyle = 'rgba(13, 148, 136, 0.12)';
+        ctx.fillRect(chartArea.left, yTop, chartArea.right - chartArea.left, yBottom - yTop);
+        ctx.strokeStyle = 'rgba(13, 148, 136, 0.45)';
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        ctx.moveTo(chartArea.left, yTop);
+        ctx.lineTo(chartArea.right, yTop);
+        ctx.moveTo(chartArea.left, yBottom);
+        ctx.lineTo(chartArea.right, yBottom);
+        ctx.stroke();
+        ctx.restore();
+      },
+    };
+
+    Chart.register(rooThresholdPlugin, benchmarkBandPlugin);
+
+    // =========================================================================
+    // TAB 1: FIGURE 5.1 - Pre- vs Post-Agreement Bilateral Merchandise Trade
+    // =========================================================================
+    function initFigure51() {
+      const ctx = document.getElementById('chartFigure51').getContext('2d');
+      charts.fig51 = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: [
+            ['India-UAE (CEPA)', 'FY 2021-2022 vs FY 2023-2024'],
+            ['India-Australia (ECTA)', 'FY 2021-2022 vs FY 2024-2025'],
+            ['ASEAN-India (AITIGA)', 'FY 2009-2010 vs FY 2023-2024'],
+          ],
+          datasets: [
+            {
+              label: 'Pre-Agreement Baseline (USD B)',
+              data: [72.9, 25.0, 43.9],
+              backgroundColor: PALETTE.muted,
+              borderRadius: 6,
+              barPercentage: 0.72,
+              categoryPercentage: 0.56,
+            },
+            {
+              label: 'Post-Agreement Performance (USD B)',
+              data: [83.7, 24.1, 121.0],
+              backgroundColor: PALETTE.navy,
+              borderRadius: 6,
+              barPercentage: 0.72,
+              categoryPercentage: 0.56,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          layout: { padding: { top: 24 } },
+          plugins: {
+            legend: {
+              position: 'top',
+              align: 'end',
+              labels: { boxWidth: 12, usePointStyle: true, pointStyle: 'rectRounded', font: { weight: '600', size: 12 } },
+            },
+            tooltip: {
+              backgroundColor: '#0f172a',
+              padding: 10,
+              callbacks: {
+                label: (c) => `${c.dataset.label}: USD ${c.parsed.y.toFixed(1)}B`,
+              },
+            },
+            datalabels: {
+              anchor: 'end',
+              align: 'top',
+              offset: 2,
+              color: '#0f2942',
+              font: { weight: '700', size: 11 },
+              formatter: (v) => `$${v.toFixed(1)}B`,
+            },
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              suggestedMax: 140,
+              grid: { color: '#e2e8f0' },
+              title: { display: true, text: 'Bilateral Merchandise Trade (USD Billion)', font: { weight: '600', size: 12 } },
+            },
+            x: {
+              grid: { display: false },
+              ticks: { font: { weight: '600', size: 11 } },
+            },
+          },
+        },
+      });
+    }
+
+    // =========================================================================
+    // TAB 2: INTERACTIVE CORRIDOR CHARTS (FIGURES 5.2, 5.3 & AITIGA)
+    // =========================================================================
+    const CORRIDORS = {
+      uae: {
+        title: 'India-UAE Bilateral Merchandise Trade Trajectory Under CEPA (USD Billion)',
+        subtitle: 'FY 2020-2021 to FY 2023-2024 verified bilateral trade trajectory. Note: FY 2024-2025 (Apr-Jan) stood at USD 80.5B.',
+        labels: ['FY 2020-2021', 'FY 2021-2022', 'FY 2022-2023', 'FY 2023-2024'],
+        data: [43.3, 72.9, 84.0, 83.7],
+        colors: [PALETTE.muted, PALETTE.slateBlue, PALETTE.teal, PALETTE.teal],
+        maxY: 100,
+        kpis: [
+          { label: 'Non-Oil Bilateral Trade', val: 'USD 57.8B', desc: 'FY 2023-2024 non-oil commerce tracking toward USD 100B target' },
+          { label: 'Indian Non-Oil Exports', val: 'USD 27.4B', desc: '+25.6% average post-CEPA annual export growth' },
+          { label: 'Preferential Uptake', val: 'USD 19.87B', desc: '~2,40,000 e-CoOs issued; Smartphones reached USD 2.57B' },
+        ],
+      },
+      aus: {
+        title: 'India-Australia Merchandise Trade Performance Under ECTA (USD Billion)',
+        subtitle: 'FY 2020-2021 to FY 2023-2024 / FY 2024-2025 bilateral merchandise trade performance.',
+        labels: ['FY 2020-2021', 'FY 2021-2022', 'FY 2022-2023', 'FY 2023-2024 / FY 2024-2025'],
+        data: [12.6, 25.0, 26.0, 24.1],
+        colors: [PALETTE.muted, PALETTE.slateBlue, PALETTE.teal, PALETTE.teal],
+        maxY: 32,
+        kpis: [
+          { label: 'Zero-Duty Export Access', val: '96% to 100%', desc: 'Immediate zero-duty access expanding to all Indian tariff lines' },
+          { label: 'Indian Export Growth', val: '+8.0% YoY', desc: 'FY 2024-2025 export growth; rose +11% in H1 FY 2026-2027' },
+          { label: 'Duty-Free Input Sourcing', val: 'Raw Materials', desc: 'Coking coal, raw wool, alumina and critical minerals at 0% duty' },
+        ],
+      },
+      asean: {
+        title: 'ASEAN-India AITIGA: Pre-Agreement vs. Post-Agreement Total Trade (USD Billion)',
+        subtitle: 'Comparing FY 2009-2010 pre-agreement baseline against FY 2023-2024 bilateral volume.',
+        labels: ['FY 2009-2010 (Pre-AITIGA)', 'FY 2023-2024 (Post-AITIGA)'],
+        data: [43.9, 121.0],
+        colors: [PALETTE.muted, PALETTE.navy],
+        maxY: 145,
+        kpis: [
+          { label: 'Total Bilateral Trade', val: 'USD 121.0B', desc: 'FY 2023-2024 total merchandise trade across 10 ASEAN states' },
+          { label: 'Structural Trade Deficit', val: '>USD 40B', desc: 'Persistent annual deficit driven by asymmetric import surges' },
+          { label: 'Policy Action', val: 'AITIGA Review', desc: 'Formal Joint Committee review modernising RoO and rebalancing' },
+        ],
+      },
+    };
+
+    function renderCorridor(key) {
+      const cfg = CORRIDORS[key];
+      document.getElementById('corridor-title').textContent = cfg.title;
+      document.getElementById('corridor-subtitle').textContent = cfg.subtitle;
+
+      cfg.kpis.forEach((k, idx) => {
+        document.getElementById(`kpi${idx + 1}-label`).textContent = k.label;
+        document.getElementById(`kpi${idx + 1}-val`).textContent = k.val;
+        document.getElementById(`kpi${idx + 1}-desc`).textContent = k.desc;
+      });
+
+      if (charts.corridor) charts.corridor.destroy();
+
+      const ctx = document.getElementById('chartCorridorDynamic').getContext('2d');
+      charts.corridor = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: cfg.labels,
+          datasets: [
+            {
+              type: 'bar',
+              label: 'Bilateral Merchandise Trade (USD B)',
+              data: cfg.data,
+              backgroundColor: cfg.colors,
+              borderRadius: 6,
+              barPercentage: 0.52,
+              order: 2,
+            },
+            {
+              type: 'line',
+              label: 'Trend Line',
+              data: cfg.data,
+              borderColor: PALETTE.amber,
+              backgroundColor: PALETTE.amber,
+              borderWidth: 2.5,
+              pointRadius: 5,
+              tension: 0.25,
+              order: 1,
+              datalabels: { display: false },
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          layout: { padding: { top: 24 } },
+          plugins: {
+            legend: {
+              position: 'top',
+              align: 'end',
+              labels: { boxWidth: 12, usePointStyle: true, font: { weight: '600', size: 12 } },
+            },
+            tooltip: {
+              backgroundColor: '#0f172a',
+              callbacks: {
+                label: (c) => `${c.dataset.label}: USD ${c.parsed.y.toFixed(1)}B`,
+              },
+            },
+            datalabels: {
+              anchor: 'end',
+              align: 'top',
+              offset: 2,
+              color: '#0f2942',
+              font: { weight: '700', size: 11 },
+              formatter: (v) => `$${v.toFixed(1)}B`,
+            },
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              suggestedMax: cfg.maxY,
+              grid: { color: '#e2e8f0' },
+              title: { display: true, text: 'Bilateral Trade (USD Billion)', font: { weight: '600', size: 12 } },
+            },
+            x: {
+              grid: { display: false },
+              ticks: { font: { weight: '600', size: 11 } },
+            },
+          },
+        },
+      });
+    }
+
+    function selectCorridor(key) {
+      document.querySelectorAll('.corridor-pill').forEach((btn) => {
+        btn.className = 'corridor-pill px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-[#0f2942] transition-all cursor-pointer';
+      });
+      document.getElementById(`btn-corridor-${key}`).className =
+        'corridor-pill px-3.5 py-2 rounded-lg text-xs font-semibold bg-[#0f2942] text-white shadow-sm transition-all cursor-pointer';
+      renderCorridor(key);
+    }
+
+    // =========================================================================
+    // TAB 2: FIGURE 5.4 - MFN vs Preferential FTA Zero-Duty Rates (%)
+    // =========================================================================
+    function initFigure54() {
+      const ctx = document.getElementById('chartFigure54').getContext('2d');
+      charts.fig54 = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: [
+            'Gems & Jewellery',
+            'Textiles & Apparel',
+            'Engineering & Electronics',
+            'Chemicals (UAE; up to 54% EFTA)',
+            'Pharmaceuticals (0%-5% MFN, NTM-Driven)',
+          ],
+          datasets: [
+            {
+              label: 'Pre-FTA MFN Applied Duty (%)',
+              data: [5.0, 5.0, 5.0, 5.0, 2.5],
+              backgroundColor: PALETTE.amber,
+              borderRadius: 5,
+              barPercentage: 0.72,
+            },
+            {
+              label: 'Post-FTA Preferential Duty (%)',
+              data: [0.0, 0.0, 0.0, 0.0, 0.0],
+              backgroundColor: PALETTE.teal,
+              borderRadius: 5,
+              barPercentage: 0.72,
+            },
+          ],
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          layout: { padding: { right: 44 } },
+          plugins: {
+            legend: {
+              position: 'top',
+              align: 'end',
+              labels: { boxWidth: 12, usePointStyle: true, font: { weight: '600', size: 12 } },
+            },
+            tooltip: {
+              backgroundColor: '#0f172a',
+              callbacks: {
+                label: (c) => {
+                  if (c.dataIndex === 4 && c.datasetIndex === 0) return 'MFN Applied Duty: 0.0% - 5.0% range (2.5% midpoint)';
+                  return `${c.dataset.label}: ${c.parsed.x.toFixed(1)}%`;
+                },
+              },
+            },
+            datalabels: {
+              anchor: 'end',
+              align: 'right',
+              offset: 4,
+              color: (c) => (c.datasetIndex === 1 ? PALETTE.teal : '#0f2942'),
+              font: { weight: '700', size: 11 },
+              formatter: (v, c) => {
+                if (c.dataIndex === 4 && c.datasetIndex === 0) return '0%-5%';
+                if (c.datasetIndex === 1) return '0.0% (Zero-Duty)';
+                return `${v.toFixed(1)}%`;
+              },
+            },
+          },
+          scales: {
+            x: {
+              beginAtZero: true,
+              max: 7.0,
+              grid: { color: '#e2e8f0' },
+              title: { display: true, text: 'Ad Valorem Tariff Rate (%)', font: { weight: '600', size: 12 } },
+            },
+            y: {
+              grid: { display: false },
+              ticks: { font: { weight: '600', size: 11 } },
+            },
+          },
+        },
+      });
+    }
+
+    // =========================================================================
+    // TAB 3: FIGURE 5.5 - World Bank LPI 2023 (11 Benchmark Economies)
+    // =========================================================================
+    function initFigure55() {
+      const ctx = document.getElementById('chartFigure55').getContext('2d');
+      const labels = [
+        'Singapore',
+        'Germany',
+        'Switzerland',
+        'UAE',
+        'United States',
+        'Australia',
+        'China',
+        'India (Rank 38)',
+        'Vietnam',
+        'Indonesia',
+        'Mexico',
+      ];
+      const scores = [4.3, 4.1, 4.1, 4.0, 3.8, 3.7, 3.7, 3.4, 3.3, 3.0, 2.9];
+      const colors = labels.map((l) => (l.startsWith('India') ? PALETTE.amber : PALETTE.navy));
+
+      charts.fig55 = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [
+            {
+              label: 'LPI 2023 Score (Out of 5.0)',
+              data: scores,
+              backgroundColor: colors,
+              borderRadius: 5,
+              barPercentage: 0.72,
+            },
+          ],
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          layout: { padding: { right: 32 } },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: '#0f172a',
+              callbacks: {
+                label: (c) => `LPI 2023 Score: ${c.parsed.x.toFixed(1)} / 5.0`,
+              },
+            },
+            datalabels: {
+              anchor: 'end',
+              align: 'right',
+              offset: 4,
+              color: (c) => (c.dataIndex === 7 ? PALETTE.amber : PALETTE.navy),
+              font: { weight: '700', size: 11 },
+              formatter: (v) => v.toFixed(1),
+            },
+          },
+          scales: {
+            x: {
+              beginAtZero: true,
+              max: 5.0,
+              grid: { color: '#e2e8f0' },
+              title: { display: true, text: 'World Bank LPI Score (0.0 - 5.0)', font: { weight: '600', size: 11 } },
+            },
+            y: {
+              grid: { display: false },
+              ticks: {
+                font: (c) => ({ weight: c.index === 7 ? '800' : '600', size: 11 }),
+                color: (c) => (c.index === 7 ? PALETTE.amber : '#334155'),
+              },
+            },
+          },
+        },
+      });
+    }
+
+    // =========================================================================
+    // TAB 3: FIGURE 5.6 - Comparative FTA Preference Utilisation Rates (%)
+    // =========================================================================
+    function initFigure56() {
+      const ctx = document.getElementById('chartFigure56').getContext('2d');
+      charts.fig56 = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: ['European Union', 'Japan', 'India'],
+          datasets: [
+            {
+              label: 'FTA Preference Utilisation Rate (%)',
+              data: [79, 72, 25],
+              backgroundColor: [PALETTE.teal, PALETTE.slateBlue, PALETTE.crimson],
+              borderRadius: 8,
+              barPercentage: 0.52,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          layout: { padding: { top: 24 } },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: '#0f172a',
+              callbacks: {
+                label: (c) => `FTA Utilisation Rate: ${c.parsed.y}%`,
+              },
+            },
+            datalabels: {
+              anchor: 'end',
+              align: 'top',
+              offset: 2,
+              color: '#0f2942',
+              font: { weight: '800', size: 12 },
+              formatter: (v) => `${v}%`,
+            },
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              max: 100,
+              grid: { color: '#e2e8f0' },
+              ticks: { callback: (v) => `${v}%` },
+            },
+            x: {
+              grid: { display: false },
+              ticks: { font: { weight: '700', size: 12 } },
+            },
+          },
+        },
+      });
+    }
+
+    // =========================================================================
+    // TAB 4: FIGURE 5.7 - MNC vs SME Readiness Radar Chart (0 to 100)
+    // =========================================================================
+    function initFigure57() {
+      const ctx = document.getElementById('chartFigure57').getContext('2d');
+      charts.fig57 = new Chart(ctx, {
+        type: 'radar',
+        data: {
+          labels: [
+            'Tariff & Market\nIntelligence',
+            'RoO Compliance\n& ERP Tracking',
+            'NTM Certification\n& Testing',
+            'Logistics & Customs\nAutomation',
+            'Working Capital\nResilience',
+          ],
+          datasets: [
+            {
+              label: 'Large Multinationals (MNCs)',
+              data: [92, 90, 88, 86, 88],
+              borderColor: PALETTE.navy,
+              backgroundColor: 'rgba(15, 41, 66, 0.18)',
+              borderWidth: 2.5,
+              pointBackgroundColor: PALETTE.navy,
+              pointRadius: 4,
+            },
+            {
+              label: 'Small & Medium Enterprises (SMEs)',
+              data: [38, 30, 30, 42, 42],
+              borderColor: PALETTE.teal,
+              backgroundColor: 'rgba(13, 148, 136, 0.20)',
+              borderWidth: 2.5,
+              pointBackgroundColor: PALETTE.teal,
+              pointRadius: 4,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'top',
+              labels: { boxWidth: 12, usePointStyle: true, font: { weight: '600', size: 12 } },
+            },
+            datalabels: { display: false },
+            tooltip: {
+              backgroundColor: '#0f172a',
+              callbacks: {
+                label: (c) => `${c.dataset.label}: ${c.parsed.r} / 100`,
+              },
+            },
+          },
+          scales: {
+            r: {
+              min: 0,
+              max: 100,
+              ticks: { stepSize: 20, backdropColor: 'transparent', font: { size: 10 } },
+              grid: { color: '#e2e8f0' },
+              angleLines: { color: '#e2e8f0' },
+              pointLabels: { font: { weight: '600', size: 11 }, color: '#0f2942' },
+            },
+          },
+        },
+      });
+    }
+
+    // =========================================================================
+    // TAB SWITCHING & SAFE CHART RESIZE
+    // =========================================================================
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-panel').forEach((p) => p.classList.remove('active'));
+      document.getElementById(`panel-${tabId}`).classList.add('active');
+
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.className =
+          'tab-btn whitespace-nowrap px-4 py-3 text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-[#0f2942] hover:border-slate-300 transition-colors cursor-pointer';
+      });
+      document.getElementById(`tab-btn-${tabId}`).className =
+        'tab-btn whitespace-nowrap px-4 py-3 text-sm font-semibold border-b-2 border-[#0f2942] text-[#0f2942] transition-colors cursor-pointer';
+
+      if (tabId === 'macro' && !initialized.macro) {
+        initFigure51();
+        initialized.macro = true;
+      } else if (tabId === 'obj1' && !initialized.obj1) {
+        renderCorridor('uae');
+        initFigure54();
+        initialized.obj1 = true;
+      } else if (tabId === 'obj2' && !initialized.obj2) {
+        initFigure55();
+        initFigure56();
+        initialized.obj2 = true;
+      } else if (tabId === 'obj3' && !initialized.obj3) {
+        initFigure57();
+        initialized.obj3 = true;
+      }
+
+      Object.values(charts).forEach((ch) => {
+        if (ch) ch.resize();
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initFigure51();
+      initialized.macro = true;
+    });
+  </script>
+</body>
+</html>
