@@ -93,6 +93,7 @@ THE_ROLE_OF_INTERNATIONAL_TRADE_AGREEMENTS_IN_BUSINESS_EXPANSION/
 │   └── Project_Proposal.pdf
 │
 ├── 2_Project_Dashboard/
+│   ├── ITA_Analytics_Dashboard.pdf
 │   └── ITA_Analytics_Dashboard.html
 │
 ├── 3_Project_Report/
