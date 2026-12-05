@@ -1,6 +1,5 @@
 # THE ROLE OF INTERNATIONAL TRADE AGREEMENTS IN BUSINESS EXPANSION
 
-**Author:** Yash Rajesh Sonar  
 **Research Period:** 2018-2025  
 **Domain:** International Business Management | Trade Policy Analytics | Supply Chain & FDI Strategy
 
@@ -42,14 +41,14 @@ It uses a dual-lens comparative framework, contrasting India's modern bilateral 
 
 Governments invest years negotiating trade treaties, yet corporate expansion outcomes vary sharply across industries and firm sizes. Rather than staying at the macroeconomic policy level, this study bridges trade policy and boardroom execution through three measurable objectives:
 
-1. **Objective 1 - Tariff Reductions & Foreign Market Entry:**
+1. **Objective 1 | Tariff Reductions & Foreign Market Entry:**
    Evaluate the impact of tariff cuts and preferential market access under major trade agreements on bilateral export growth, non-oil diversification, and sectoral competitiveness.
 
-2. **Objective 2 - Non-Tariff Measures, Rules of Origin & Utilisation:**
+2. **Objective 2 | Non-Tariff Measures, Rules of Origin & Utilisation:**
    Examine how SPS/TBT regulations, Rules of Origin thresholds (RVC and CTSH), and customs facilitation (including the WTO TFA's **14.3%** trade cost reduction benchmark) affect supply chain costs and business
    FTA utilisation.
 
-3. **Objective 3 - Long-Term FDI, SME Participation & Expansion Strategy:**
+3. **Objective 3 | Long-Term FDI, SME Participation & Expansion Strategy:**
    Assess how deep trade agreements reshape Foreign Direct Investment and regional value chains, quantify the MNC vs. SME operational readiness divide, and establish practical steps for firms to capture
    preferential benefits.
 
@@ -62,7 +61,7 @@ This repository packages four fully synchronised research deliverables built fro
 1. **Project Proposal:**
    Defines the commercial problem statement, three core objectives, dual-lens agreement and sectoral scope, secondary research methodology, 12-week work plan, and initial APA bibliography.
 
-3. **Interactive Visualised Research Analytics Dashboard (`HTML`):**
+3. **Interactive Visualised Research Analytics Dashboard ('HTML'):**
    A 4-tab executive web dashboard featuring interactive corridor toggles (India-UAE CEPA, India-Australia ECTA, ASEAN-India AITIGA), verified FY 2024-25 KPI cards, MFN vs. 0% preferential tariff charts with the
    3%-5% RoO threshold band, World Bank LPI 2023 benchmarks, the FTA utilisation gap chart, the MNC vs. SME radar scorecard, and the Four-Step Managerial Playbook.
 
@@ -88,20 +87,26 @@ This repository packages four fully synchronised research deliverables built fro
 ## Project Structure:-
 
 ``` 
-The-Role-of-International-Trade-Agreements-in-Business-Expansion/
+THE_ROLE_OF_INTERNATIONAL_TRADE_AGREEMENTS_IN_BUSINESS_EXPANSION/
 │
-├── 01_Project_Proposal/
-│   └── Project_Proposal_Trade_Agreements_Business_Expansion.docx        # 8-Page A4 Proposal
+├── 1_Project_Proposal/
+│   └── Project_Proposal.pdf
 │
-├── 02_Visualised_Dashboard/
-│   └── the_role_of_international_trade_agreements_in_business_expansion_research_analytics_dashboard.html
+├── 2_Project_Dashboard/
+│   └── ITA_Analytics_Dashboard.html
 │
-├── 03_Project_Report/
-│   └── Project_Report_Trade_Agreements_Business_Expansion.docx          # 70-80 Page A4 Report
+├── 3_Project_Report/
+│   └── Project_Report.pdf
 │
-├── 04_Project_Presentation/
-│   └── The_Role_of_International_Trade_Agreements_in_Business_Expansion_Presentation.pptx
+├── 4_Project_Presentation/
+│   ├── Project_Presentation.pptx
+│   └── Project_Presentation.pdf
 │
-└── README.md                                                            # Project Documentation
+└── README.md                                                
 ```
 
+---
+
+**Author:- Yash Rajesh Sonar**
+
+---
